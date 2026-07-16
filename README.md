@@ -4,7 +4,7 @@ GoTravels is a MERN stack travel booking website with personalized package recom
 
 ## Features
 
-- User signup and login with JWT
+- User signup and login with Clerk
 - Admin role for package management
 - Travel package listing and details
 - Booking system
@@ -88,10 +88,4 @@ CLERK_SECRET_KEY=
 VITE_CLERK_PUBLISHABLE_KEY=
 ```
 
-Do not commit real secrets. Keep real values in `server/.env`.
 
-## Third-party service setup
-
-Stripe is optional. Add `STRIPE_SECRET_KEY` to `server/.env` to enable the Stripe Checkout button. Without it, the app still supports sandbox payment validation. In sandbox mode, a card number ending in `0000` or the "Simulate failed payment" checkbox marks the booking as `payment_failed`; other valid-looking card details confirm the booking.
-
-Clerk is prepared but not fully switched on because this project currently ships with local JWT auth and does not include Clerk SDK packages. To complete a Clerk migration, install `@clerk/clerk-react` in `client` and `@clerk/express` or Clerk's backend SDK in `server`, set `VITE_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`, then replace the local auth panel with Clerk's sign-in/sign-up components and verify Clerk session tokens in `server/src/middleware/auth.js`.
